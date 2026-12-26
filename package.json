@@ -1,0 +1,20 @@
+{
+  "name": "easypos-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EasyPos - Website quản lý bán hàng F&B (ReactJS + Node.js/Express + MySQL)",
+  "scripts": {
+    "setup": "npm install && npm install --prefix client && npm run build --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm run dev --prefix client"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5"
+  }
+}

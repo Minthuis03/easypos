@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Màu thương hiệu (cam), dùng qua các lớp như bg-brand-500, text-brand-700 */
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+}
+
+body { background: #f1f5f9; color: #0f172a; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+
+/* Lớp CSS dùng chung cho nút, ô nhập, thẻ (card) và ô bảng */
+.btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer; }
+.btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+.btn-ghost { @apply bg-white text-slate-700 border border-slate-300 hover:bg-slate-50; }
+.btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+.btn-success { @apply bg-emerald-600 text-white hover:bg-emerald-700; }
+.input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+.card { @apply rounded-xl bg-white border border-slate-200 shadow-sm; }
+.th { @apply px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+.td { @apply px-3 py-2.5 text-sm; }
+
+/* Khi in: ẩn toàn bộ trang, chỉ in vùng #print-area (hóa đơn khổ 80 mm) */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: absolute; left: 0; top: 0; width: 80mm; box-shadow: none !important; }
+}
